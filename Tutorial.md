@@ -5,9 +5,9 @@
 This is the official tutorial for developing minigames with the Flint framework.
 
 ## Table of Contents
-- [Intro](#Intro)
-- [Doctrine](#Doctrine)
-- [Objects](#Objects)
+- [Intro](#intro)
+- [Doctrine](#doctrine)
+- [Objects](#objects)
 
 ## Intro
 Flint is a high-level, platform-agnostic framework designed to ease the task of developing minigames for *Minecraft*. It assumes responsibility for several generic minigame systems, such as arena, round, and player management, greatly reducing code redundancy by removing the need for inclusion of this generic code in every minigame plugin written.
