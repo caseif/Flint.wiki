@@ -1,4 +1,4 @@
 Welcome to the Flint wiki!
 
-- [Tutorial](tutorial)
-- [Implementation specification](implementing)
+- [Tutorial](Tutorial)
+- [Implementation Specification](Implementation Specification)
