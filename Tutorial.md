@@ -30,10 +30,10 @@ The `Round` object represents an ongoing round within an `Arena`. It contains pr
 #### [`LifecycleStage`](https://github.com/caseif/Flint/blob/master/src/main/java/net/caseif/flint/round/LifecycleStage.java)
 A `LifecycleStage` is an immutable object relating to the timing system. Each `Round` is created with an ordered set of `LifecycleStage`s, and will initially be set to the first value within it. Each stage defines an ID (used for reference) and an integer representing the duration it lasts for before progressing to the next stage (although stages may be infinite by defining a duration of `-1`). Upon the duration being reached or being so instructed by its owning plugin, a `Round` will progress to the next defined stage. If the current stage is the last defined, the `Round` will be ended by the framework.
 
-#### [`Challenger`](https://github.com/caseif/Flint/blob/master/src/main/java/net/caseif/flint/challenger/Challenger.java)
+#### [`Challenger`](https://github.com/caseif/Flint/blob/master/src/main/java/net/caseif/flint/round/challenger/Challenger.java)
 The `Challenger` object represents a player who is currently entered into a `Round`. It is associated with a player on the server via a unique identifier (`UUID`) and username. It contains state information such as its owning `Round`, and its current `Team` (discussed below).
 
-#### [`Team`](https://github.com/caseif/Flint/blob/master/src/main/java/net/caseif/flint/challenger/Team.java)
+#### [`Team`](https://github.com/caseif/Flint/blob/master/src/main/java/net/caseif/flint/round/challenger/Team.java)
 A `Team` represents a collection of `Challengers` associated with each other. This object is primarily intended as a convenient way of tracking teams within a `Round`, although it is utilized by the framework for features such as friendly fire toggling and team chat.
 
 #### [`ConfigNode`](https://github.com/caseif/Flint/blob/master/src/main/java/net/caseif/flint/config/ConfigNode.java)
