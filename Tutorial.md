@@ -57,3 +57,6 @@ The `Location3D` object represents a 3-dimensional point, optionally with an ass
 
 #### [`Boundary`](https://github.com/caseif/Flint/blob/master/src/main/java/net/caseif/flint/util/physical/Boundary.java)
 The `Boundary` object represents a cuboid and consists of two `Location3D` objects situated at the extreme corners of the region on all three axes. Boundaries are an essential part of an `Arena`, and are used both to contain players and to track actions which will be rolled back upon a `Round` within it ending.
+
+#### [`LobbySign`](https://github.com/caseif/Flint/blob/master/src/main/java/net/caseif/flint/lobby/LobbySign.java)
+The `LobbySign` object represents a registered lobby sign in the world. Lobby signs are used to display information about arenas and optionally allow plugins to provide a physical way to interact with the round.
