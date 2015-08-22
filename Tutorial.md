@@ -60,3 +60,32 @@ The `Boundary` object represents a cuboid and consists of two `Location3D` objec
 
 #### [`LobbySign`](https://github.com/caseif/Flint/blob/master/src/main/java/net/caseif/flint/lobby/LobbySign.java)
 The `LobbySign` object represents a registered lobby sign in the world. Lobby signs are used to display information about arenas and optionally allow plugins to provide a physical way to interact with the round.
+
+## Getting Started
+
+Now that you're familiar with the objects defined by the framework, it's time to get started making a minigame. The first thing you'll need to do is create your core `Minigame` object. This may be done through the `FlintCore` class, which serves to provide methods relevant to the engine as a whole rather than a single minigame.
+
+```
+Minigame minigame = FlintCore.registerPlugin(myPluginName);
+```
+
+This will provide you with a central `Minigame` object for controlling your minigame, which will be used throughout the tutorial. (Note: `myPluginName` should represent the name of your plugin as registered with the server.)
+
+Next, let's focus on creating arenas. Arenas are necessary for minigames to function, as every `Round` is contained by one. To create an arena, consider the following code:
+
+```
+String id = "my-first-arena";
+String displayName = "My First Arena";
+Location3D initialSpawn = ...; // initialized elsewhere
+Boundary boundary = ...; // also initialized elsewhere
+Arena arena = minigame.createArena(id, displayName, initialSpawn, boundary);
+```
+
+This will create a new arena for use with the plugin with the given parameters. Let's run through them:
+
+`id` — The internal ID of the new arena. Used within the library and with the lobby sign wizard. Note that this will be converted to lowercase by the engine.  
+`displayName` — The "friendly" name of the arena as displayed to players.  
+`initialSpawn` — The initial spawn point of the arena. This would presumably be defined through player input or location. It serves as the first and only spawn point in the new arena (until you add more, that is).  
+`boundary` — The boundary of the arena. The boundary is used both in containing players (who will be teleported back inside by default upon breaching it), and by the rollback engine to determine which actions to log for rollback.
+
+Optionally, the `displayName` parameter may be omitted — in this case, the ID will be used as the display name in its original case (i.e. if the `id` parameter is "Something" (mixed-case), the internal ID will be stored as "something" (lowercase) while the display name will be stored as "Something" (original case)).
