@@ -1,6 +1,6 @@
 # Flint Tutorial (version 1.0)
 
-**This article is a work-in-progress and highly subject to change.**
+**This article is a still work-in-progress and subject to change.**
 
 This is the official tutorial for developing minigames with the Flint engine. Please note that while extensive, this tutorial is not exhaustive, and should be used alongside [the official documentation] [doc] of the API.
 
@@ -8,18 +8,19 @@ This is the official tutorial for developing minigames with the Flint engine. Pl
 - [Intro] [secIntro]
 - [Doctrine] [secDoctrine]
 - [Objects] [secObjects]
-- [Geting Started] [secGettingStarted]
-  - [Creating a `Minigame`] [secGSMinigame]
-  - [Configuring Your Minigame] [secGSConfig]
-  - [Creating Arenas] [secGSArenas]
-  - [Creating Rounds] [secGSRounds]
-  - [Managing Players] [secGSPlayers]
-  - [Creating and Managing Teams] [secGSTeams]
-  - [Metadata] [secGSMetadata]
-    - [Persistence] [secGSPersistence]
-  - [Lobby Signs] [secGSLobbySigns]
-  - [Events] [secGSEvents]
-  - [Mind the Orphans] [secGSOrphans]
+- [Using Flint] [secUsingFlint]
+  - [Creating a `Minigame`] [secUFMinigame]
+  - [Configuring Your Minigame] [secUFConfig]
+  - [Creating Arenas] [secUFArenas]
+  - [Creating Rounds] [secUFRounds]
+  - [Managing Players] [secUFPlayers]
+  - [Creating and Managing Teams] [secUFTeams]
+  - [Metadata] [secUFMetadata]
+    - [Persistence] [secUFPersistence]
+  - [Lobby Signs] [secUFLobbySigns]
+  - [Events] [secUFEvents]
+  - [Mind the Orphans] [secUFOrphans]
+- [Conclusion] [secConclusion]
 
 ## Intro
 Flint is a high-level, platform-agnostic engine designed to ease the task of developing minigames for *Minecraft*. It assumes responsibility for several generic minigame systems, such as arena, round, and player management, greatly reducing code redundancy by removing the need for inclusion of this generic code in every minigame plugin written.
@@ -225,7 +226,37 @@ However, they may also be created manually by minigame plugins via methods in `A
 
 ### Events
 
-### Orphans
+Flint includes an event system for the purpose of granting minigame plugins control over actions which take place within them. Consider the following listener:
+
+```
+@Subscribe
+public void onChallengerJoinRoundEvent(ChallengerJoinRoundEvent event) {
+    Challenger challenger = event.getChallenger();
+    // do something with the challenger
+}
+```
+
+This listener would be registered when the minigame is initialized. If it is contained by a class called `MinigameListener`, it would be registered via this code:
+
+```
+minigame.getEventBus().register(new MinigameListener());
+```
+
+Events are considered immutable (except for `ChallengerLeaveRoundEvent`, for which the return point may be set) and are called after their respective action has taken place (with an exception again for `ChallengerLeaveRoundEvent`, which waits to teleport the player until after the event has been posted).
+
+All event classes defined by the API may be found in the [official API documentation] [doc].
+
+### Mind the Orphans
+
+Flint is very hierarchical in nature, in that most objects have a parent of some sort. Because of this, it introduces the concept of logical orphans, objects which have been removed from their parents (e.g. a challenger being removed from a round) or whose parents have become obsolete (e.g. a round containing challengers ending). When an object becomes logically orphaned, a special flag is set which will cause all of its methods to throw an `OrphanedObjectException` upon invocation. The purpose of this is to safeguard against minigames storing and using references to obsolete objects, and therefore will (ideally) never be invoked in any other case.
+
+## Conclusion
+
+This concludes the Flint tutorial. Please note that this tutorial is not exhaustive, and does not describe every aspect of the API. For more information on how to use Flint, please visit [the official API documentation] [doc], as it contains a detailed description of every defined public class and method.
+
+If you have suggestions for how the tutorial could be improved, please contact me at <me@caseif.net>. If you have a suggestion for how the API could be better, please create [an issue] [issue] or [a pull request] [pr] in the Github repository.
+
+Thanks for reading! I've put a lot of time into this project, so I hope you enjoy using it as much as I did creating it.
 
 [doc]: http://jd.caseif.net/flint/1.0/
 [docArena]: http://jd.caseif.net/flint/1.0/net/caseif/flint/arena/Arena.html
@@ -235,19 +266,20 @@ However, they may also be created manually by minigame plugins via methods in `A
 [secIntro]: #intro
 [secDoctrine]: #doctrine
 [secObjects]: #objects
-[secGettingStarted]: #getting-started
+[secUsingFlint]: #getting-started
+[secConclusion]: #conclusion
 
-[secGSMinigame]: #creating-a-minigame
-[secGSConfig]: #configuring-your-minigame
-[secGSArenas]: #creating-arenas
-[secGSRounds]: #creating-rounds
-[secGSPlayers]: #managing-players
-[secGSTeams]: #creating-and-managing-teams
-[secGSMetadata]: #metadata-1
-[secGSPersistence]: #persistence
-[secGSLobbySigns]: #lobby-signs
-[secGSEvents]: #events-1
-[secGSOrphans]: #mind-the-orphans
+[secUFMinigame]: #creating-a-minigame
+[secUFConfig]: #configuring-your-minigame
+[secUFArenas]: #creating-arenas
+[secUFRounds]: #creating-rounds
+[secUFPlayers]: #managing-players
+[secUFTeams]: #creating-and-managing-teams
+[secUFMetadata]: #metadata-1
+[secUFPersistence]: #persistence
+[secUFLobbySigns]: #lobby-signs
+[secUFEvents]: #events-1
+[secUFOrphans]: #mind-the-orphans
 
 [objMinigame]: https://github.com/caseif/Flint/blob/master/src/main/java/net/caseif/flint/minigame/Minigame.java
 [objArena]: https://github.com/caseif/Flint/blob/master/src/main/java/net/caseif/flint/arena/Arena.java
@@ -263,3 +295,6 @@ However, they may also be created manually by minigame plugins via methods in `A
 [objLocation3D]: https://github.com/caseif/Flint/blob/master/src/main/java/net/caseif/flint/util/physical/Location3D.java
 [objBoundary]: https://github.com/caseif/Flint/blob/master/src/main/java/net/caseif/flint/util/physical/Boundary.java
 [objLobbySign]: https://github.com/caseif/Flint/blob/master/src/main/java/net/caseif/flint/lobby/LobbySign.java
+
+[issue]: https://github.com/caseif/Flint/issues/new
+[pr]: https://github.com/caseif/Flint/pulls
