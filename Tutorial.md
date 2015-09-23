@@ -229,9 +229,9 @@ If you have suggestions for how the tutorial could be improved, please contact m
 Thanks for reading! I've put a lot of time into this project, so I hope you enjoy using it as much as I did creating it.
 
 [doc]: http://jd.caseif.net/flint/1.0/
-[docArena]: http://jd.caseif.net/flint/1.0/net/caseif/flint/arena/Arena.html
-[docConfigNode]: http://jd.caseif.net/flint/1.0/net/caseif/flint/config/ConfigNode.html
-[docLobbySign]: http://jd.caseif.net/flint/1.0/net/caseif/flint/lobby/LobbySign.html
+[docArena]: http://jd.caseif.net/flint/1.0/index.html?net/caseif/flint/arena/Arena.html
+[docConfigNode]: http://jd.caseif.net/flint/1.0/index.html?net/caseif/flint/config/ConfigNode.html
+[docLobbySign]: http://jd.caseif.net/flint/1.0/index.html?net/caseif/flint/lobby/LobbySign.html
 
 [secIntro]: #intro
 [secDoctrine]: #doctrine
