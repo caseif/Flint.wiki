@@ -45,7 +45,7 @@ The `Location3D` object represents a 3-dimensional point, optionally with an ass
 #### [`Boundary`] [objBoundary]
 The `Boundary` object represents a cuboid and consists of two `Location3D` objects situated at the extreme corners of the region on all three axes. Boundaries are an essential part of an `Arena`, and are used both to contain players and to track actions which will be rolled back upon a `Round` within it ending.
 
-## Getting Started
+## Using Flint
 
 ### Creating a `Minigame`
 
