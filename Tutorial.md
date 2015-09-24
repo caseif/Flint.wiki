@@ -7,6 +7,7 @@ This is the official tutorial for developing minigames with the Flint engine. Pl
 ## Table of Contents
 - [Intro] [secIntro]
 - [Doctrine] [secDoctrine]
+- [Getting Started] [secGettingStarted]
 - [Objects] [secObjects]
 - [Using Flint] [secUsingFlint]
   - [Creating a `Minigame`] [secUFMinigame]
@@ -27,6 +28,10 @@ Flint is a high-level, platform-agnostic engine designed to ease the task of dev
 
 ## Doctrine
 The basic doctrine of Flint is that it should provide as much flexibility as possible to projects utilizing it without compromising functionality. Therefore, non-configurable components or features should be avoided at all costs. Branching off from this is an avoidance of over-abstraction: the API is designed to be cleaner and more pleasant to use than the moving parts inside, but it is not meant to be a black box, and therefore does not fix in place the finer details of its functionality. Furthermore, it distinguishes itself as an engine as opposed to a framework by serving more as a collection of utilities than a plugin within itself.
+
+## Getting Started
+
+Before you can use Flint, you'll need to add it as a dependency. If you're using Maven or Gradle, add `http://repo.caseif.net/content/groups/public/` to your build file as a repository, and `net.caseif.flint:flint:1.0` as an artifact.
 
 ## Objects
 Before jumping into the rest of the tutorial, here are a few objects defined by the API which you should be familiar with first.
@@ -235,8 +240,9 @@ Thanks for reading! I've put a lot of time into this project, so I hope you enjo
 
 [secIntro]: #intro
 [secDoctrine]: #doctrine
+[secGettingStarted]: #getting-started
 [secObjects]: #objects
-[secUsingFlint]: #getting-started
+[secUsingFlint]: #using-flint
 [secConclusion]: #conclusion
 
 [secUFMinigame]: #creating-a-minigame
