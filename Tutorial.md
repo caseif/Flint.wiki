@@ -51,7 +51,7 @@ The `Boundary` object represents a cuboid and consists of two `Location3D` objec
 
 The first thing you'll need to do is create your core `Minigame` object. Each minigame plugin is associated with a single `Minigame`, which grants control over all public aspects of the engine. This may be done through the `FlintCore` class, which serves to provide methods relevant to the engine as a whole rather than a single minigame.
 
-```
+```java
 Minigame minigame = FlintCore.registerPlugin(myPluginName);
 ```
 
@@ -63,7 +63,7 @@ As described in the [Objects] [secObjects] section, minigames may be configured 
 
 As of Flint 1.0, the only required node is `DEFAULT_LIFECYCLE_STAGES`. This will define the default `LifecycleStages` to assign to a round upon creation and will later allow you to create a `Round` in an `Arena` without providing any additional parameters. To set this value, model your code off the following:
 
-```
+```java
 // create the stages
 // note: it is recommended you store your LifecycleStages as global variables so they may be referenced later
 final LifecycleStage stage1 = new LifecycleStage("first", 60); // called first with a length of 60 seconds
@@ -80,7 +80,7 @@ minigame.setConfigValue(ConfigNode.DEFAULT_LIFECYCLE_STAGES, stages);
 
 Next, let's focus on creating arenas. Arenas are necessary for minigames to function, as every `Round` is contained by one. To create an arena, consider the following code:
 
-```
+```java
 String id = "my-first-arena";
 String displayName = "My First Arena";
 Location3D initialSpawn = ...; // initialized elsewhere
@@ -121,7 +121,7 @@ The `Round` interface contains several methods for creating and getting teams. T
 
 Flint contains a metadata API, used to attach arbitrary data to Flint objects. If an object extends the `MetadataHolder` interface, it may be used to obtain `Metadata` object, which may then be used to assign data. Consider the following code:
 
-```
+```java
 Round round = ...; // assuming this is initialized previously
 
 Metadata metadata = round.getMetadata(); // get the Metadata object attached to the Round
@@ -142,7 +142,7 @@ someStructure.set("someSubValue", "aValue"); // attach data to the child Metadat
 
 Certain Flint objects (as of version 1.0, `Arenas`) may be assigned persistent metadata which it will retain across server reloads or restarts. This is stored within a `PersistentMetadata` object, which is parented by the base `Metadata` interface. Consider the following code:
 
-```
+```java
 Arena arena = ...; // assuming this is initialized previously
 
 PersistentMetadata metadata = arena.getPersistableMetadata(); // get the persistent metadata
@@ -156,7 +156,7 @@ metadata.set("someOtherKey", myObject, serializer); // set a value and serialize
 
 Because `PersistentMetadata` only support primitive and string values, `Serializers` must be used to serialize arbitrary objects to `Strings`. `MyObject` might look like this:
 
-```
+```java
 public class MyObject {
     private static final Serializer SERIALIZER = new Serializer();
 
@@ -203,7 +203,7 @@ However, they may also be created manually by minigame plugins via methods in `A
 
 Flint includes an event system for the purpose of granting minigame plugins control over actions which take place within them. Consider the following listener:
 
-```
+```java
 @Subscribe
 public void onChallengerJoinRoundEvent(ChallengerJoinRoundEvent event) {
     Challenger challenger = event.getChallenger();
@@ -213,7 +213,7 @@ public void onChallengerJoinRoundEvent(ChallengerJoinRoundEvent event) {
 
 This listener would be registered when the minigame is initialized. If it is contained by a class called `MinigameListener`, it would be registered via this code:
 
-```
+```java
 minigame.getEventBus().register(new MinigameListener());
 ```
 
