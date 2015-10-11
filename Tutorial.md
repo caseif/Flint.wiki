@@ -156,7 +156,7 @@ Because `PersistentMetadata` only support primitive and string values, `Serializ
 
 ```java
 public class MyObject {
-    private static final Serializer SERIALIZER = new Serializer();
+    private static final Serializer SERIALIZER = new MySerializer();
 
     private String someString;
     private int someInt;
@@ -168,12 +168,12 @@ public class MyObject {
 
     // some getters and setters
 
-    public Serializer getSerializer() {
+    public MySerializer getSerializer() {
         return SERIALIZER;
     }
 
-    static class Serializer implements net.caseif.flint.serialization.Serializer<MyObject> {
-        private Serializer() {}
+    static class MySerializer implements Serializer<MyObject> {
+        private MySerializer() {}
 
         @Override
         public String serialize(MyObject obj) {
@@ -182,7 +182,7 @@ public class MyObject {
 
         @Override
         public MyObject deserializer(String serial) {
-            // serial should be validated first
+            // serial should be validated first (not included in this example)
             String str = serial.split(";")[0];
             int i = Integer.parseInt(serial.split(";")[1]);
             return new MyObject(str, i);
