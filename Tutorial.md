@@ -1,6 +1,4 @@
-# Flint Tutorial (version 1.0)
-
-**This article is a still work-in-progress and subject to change.**
+# Flint 1.0 Tutorial
 
 This is the official tutorial for developing minigames with the Flint engine. Please note that while extensive, this tutorial is not exhaustive, and should be used alongside [the official documentation] [doc] of the API.
 
