@@ -1,4 +1,4 @@
-# Flint 1.0 Tutorial
+# Flint 1.1 Tutorial
 
 This is the official tutorial for developing minigames with the Flint engine. Please note that while extensive, this tutorial is not exhaustive, and should be used alongside [the official documentation] [doc] of the API.
 
@@ -29,7 +29,7 @@ The basic doctrine of Flint is that it should provide as much flexibility as pos
 
 ## Getting Started
 
-Before you can use Flint, you'll need to add it as a dependency. If you're using Maven or Gradle, add `http://repo.caseif.net/content/groups/public/` to your build file as a repository, and `net.caseif.flint:flint:1.0` as an artifact.
+Before you can use Flint, you'll need to add it as a dependency. If you're using Maven or Gradle, add `http://repo.caseif.net/content/groups/public/` to your build file as a repository, and `net.caseif.flint:flint:1.1` as an artifact.
 
 ## Objects
 Before jumping into the rest of the tutorial, here are a few objects defined by the API which you should be familiar with first.
@@ -53,13 +53,13 @@ The first thing you'll need to do is create your core `Minigame` object. Each mi
 Minigame minigame = FlintCore.registerPlugin(myPluginName);
 ```
 
-This will provide you with a central `Minigame` object for controlling your minigame, which will be used throughout the tutorial. (Note: `myPluginName` should represent the name of your plugin as registered with the server.)
+This will provide you with a central `Minigame` object for controlling your minigame, which will be used throughout the tutorial. (Note: `myPluginName` must represent the name of your plugin as registered with the server.)
 
 ### Configuring Your Minigame
 
-As described in the [Objects] [secObjects] section, minigames may be configured through the use of `ConfigNodes`. To assign a value to a node, call `minigame.setConfigValue(ConfigNode.SOME_NODE, someValue)` (where `SOME_NODE` is the name of the node and `someValue` is an object or primitive you wish to assign). A full enumeration of available config nodes with their respective descriptions may be found [in the documentation] [docConfigNode].
+As described in the [Objects] [secObjects] section, minigames may be configured through the use of `ConfigNodes`. To assign a value to a node, call `Minigame#setConfigValue(ConfigNode.SOME_NODE, someValue)` (where `SOME_NODE` is the name of the node and `someValue` is an object or primitive you wish to assign). A full enumeration of available config nodes with their respective descriptions may be found [in the documentation] [docConfigNode].
 
-As of Flint 1.0, the only required node is `DEFAULT_LIFECYCLE_STAGES`. This will define the default `LifecycleStages` to assign to a round upon creation and will later allow you to create a `Round` in an `Arena` without providing any additional parameters. To set this value, model your code off the following:
+As of Flint 1.1, the only required node is `DEFAULT_LIFECYCLE_STAGES`. This will define the default `LifecycleStages` to assign to a round upon creation and will later allow you to create a `Round` in an `Arena` without providing any additional parameters. To set this value, model your code off the following:
 
 ```java
 // create the stages
@@ -97,23 +97,27 @@ Optionally, the `displayName` parameter may be omitted — in this case, the ID 
 
 ### Creating Rounds
 
-Once you have an `Arena` object, you can use it to create a round. To do this, simply call `arena.createRound()`. (Optionally, you may provide an `ImmutableSet` of `LifecycleStages` to use for this particular round, but without this parameter, the new round will default to the config value set previously.) This call will return a new `Round` object containing state information, which you may use to manipulate the activity of the arena.
+Once you have an `Arena` object, you can use it to create a round. To do this, simply call `Arena#createRound()`, or alternatively, `Arena#getOrCreateRound()` if you cannot or prefer not to confirm that it doesn't already exist. (Optionally, you may provide an `ImmutableSet` of `LifecycleStages` to use for this particular round, but without this parameter, the new round will default to the config value set previously.) This call will return a new `Round` object containing state information, which you may use to manipulate the activity of the arena.
 
-The round's timer will be active by default; however, you may stop it if you wish by calling `round.setTimerTicking(false)`. It will also default to the first defined `LifecycleStage`. You may set it to a particular stage by calling `round.setLifecycleStage(someStage)` (where `someStage` is a `LifecycleStage`), or advance it to the next defined stage by calling `round.nextLifecycleStage()`. When you want the round to end and be deinitialized, you may call `round.end()` (optionally, calling `round.end(false)` will disable the rollback feature on this particular round).
+The round's timer will be active by default; however, you may stop it if you wish by calling `Round#setTimerTicking(false)`. It will also default to the first defined `LifecycleStage`. You may set it to a particular stage by calling `Round#setLifecycleStage(LifecycleStage)` (or  `Round#setLifecycleStage(LifecycleStage, true)` if you wish to reset the timer as well), or advance it to the next defined stage by calling `Round#nextLifecycleStage()`. When you want the round to end and be deinitialized, you may call `Round#end()` (optionally, calling `Round#end(false)` will cause the engine to refrain from rolling back the `Round`.
 
 ### Managing Players
 
-Now that you've got your `Round` object, it's time to add some players to it. Let's say you have a player `UUID` called `playerUuid`, obtained through a command or world event. You can add this player to the round by calling `round.addChallenger(playerUuid)`. (Please note that this method will only accept `UUIDs`, as this is currently the standard mode of identification for players in Minecraft.) The method will return a `Challenger` object (named as such to avoid conflict with general modding APIs), which may be used to observe and control the player within the round. Additionally, the player will have their inventory stored to disk and cleared ("pushed") and be teleported into the arena.
+Now that you've got your `Round` object, it's time to add some players to it. Let's say you have a player `UUID`, obtained through a command or world event. You can add this player to the round by calling `Round#addChallenger(UUID)`. (Please note that this method will only accept `UUIDs`, as this is currently the standard mode of identification for players in Minecraft.)
 
-Each `Challenger` object is associated with the `UUID` of a single player in the world. As long as the object is not orphaned (discussed later in the tutorial), this player will be guaranteed to be online.
+The method will return a `JoinResult` object containing information regarding the outcome of the invocation. If `JoinResult#getStatus()` returns `JoinResult.SUCCESS`, the new `Challenger` may be obtained via the `JoinResult#getChallenger()` method. Otherwise, this method will throw an `IllegalStateException`. If the status is `Status.INTERNAL_ERROR`, the `Throwable` responsible for the failure status may be obtained via `Arena#getThrowable()` (this too will throw an `IllegalStateException` if the status is not appropriate). Any other status denotes a specific issue which prevents the player from being added (e.g. the round being full, the player being offline).
 
-Now, let's say you have a player `UUID`, but you're not sure if the player is in a round or not. If you have a `Minigame` object, you can use it to obtain a `Challenger` object from a `UUID`. Calling `minigame.getChallenger(uuid)` will return an `Optional<Challenger>` object. If calling `isPresent()` on this object returns true, the player with the `UUID` is in a round, and you can obtain the respective `Challenger` object by calling `get()` on the `Optional`.
+Additionally, the player will have their inventory stored to disk and cleared ("pushed") and be teleported into the arena.
+
+Each `Challenger` object is associated with the `UUID` of a single player in the world. Provided the object is not orphaned (discussed later in the tutorial), this player will be guaranteed to be online.
+
+Now, let's say you have a player `UUID`, but you're not sure if the player is in a round or not. If you have a `Minigame` object, you can use it to obtain a `Challenger` object from a `UUID`. Calling `Minigame#getChallenger(UUID)` will return an `Optional<Challenger>` object. If calling `isPresent()` on this object returns `true`, the player with the `UUID` is in a round, and you can obtain the respective `Challenger` object by calling `get()` on the `Optional`.
 
 ### Creating and Managing Teams
 
 Flint includes a team API in its specification. `Team` objects are associated with rounds and may contain a number of challengers within their respective rounds. This API is designed primarily for the convenience of those using Flint; however, implementations do include mechanisms for blocking combat among team members (i.e. "friendly fire") (enabled by default) and per-team chat channels (disabled by default), which may be toggled via respective `ConfigNodes`.
 
-The `Round` interface contains several methods for creating and getting teams. The `Challenger` interface contains the `getTeam()` method, used to get its current `Team`. The `Team` interface contains methods for adding and removing challengers from it. Please see the official API documentation for more information.
+The `Round` interface contains several methods for creating and getting teams. The `Challenger` interface contains the `getTeam()` and `setTeam(Team)` methods, used to get its current `Team`. The `Team` interface contains methods for adding and removing challengers from it. Please see the official API documentation for more information.
 
 ### Metadata
 
@@ -138,12 +142,12 @@ someStructure.set("someSubValue", "aValue"); // attach data to the child Metadat
 
 #### Persistence
 
-Certain Flint objects (as of version 1.0, `Arenas`) may be assigned persistent metadata which it will retain across server reloads or restarts. This is stored within a `PersistentMetadata` object, which is parented by the base `Metadata` interface. Consider the following code:
+Certain Flint objects (as of version 1.1, limited to `Arenas`) may be assigned persistent metadata which it will retain across server reloads or restarts. This is stored within a `PersistentMetadata` object, which is parented by the base `Metadata` interface. Consider the following code:
 
 ```java
 Arena arena = ...; // assuming this is initialized previously
 
-PersistentMetadata metadata = arena.getPersistableMetadata(); // get the persistent metadata
+PersistentMetadata metadata = arena.getPersistentMetadata(); // get the persistent metadata
 
 MyObject.Serializer serializer = MyObject.getSerializer();
 
@@ -197,6 +201,16 @@ Flint includes an API for lobby signs. Lobby signs are physical signs in the wor
 
 However, they may also be created manually by minigame plugins via methods in `Arena`. These methods are well-documented and may be viewed in the [official API documentation] [docArena] for the `Arena` interface. Additionally, `LobbySign`, an interface representing a single lobby sign in the world, and its subinterfaces may be viewed [in the documentation] [docLobbySign] as well.
 
+A more extensive lobby sign API is planned for a future revision of the API, which will enable further customization of what the signs display.
+
+### Rollbacks
+
+Flint includes an automatic rollback engine, which tracks all physical changes to blocks and select entities (item frames and armor stands) and their respective states.
+
+An `Arena` will by default be rolled back automatically upon its `Round` ending (this behavior may be changed via a `ConfigNode`). Alternatively, an `Arena` may also be manually rolled back to its state prior to its current `Round` being creating via the `Arena#rollback()` method.
+
+Additionally, a block may be manually specified for rollback via the `Arena#markForRollback(Location3D)` method. This will flag the block at the provided location to be rolled back the next time a rollback is invoked.
+
 ### Events
 
 Flint includes an event system for the purpose of granting minigame plugins control over actions which take place within them. Consider the following listener:
@@ -231,10 +245,10 @@ If you have suggestions for how the tutorial could be improved, please contact m
 
 Thanks for reading! I've put a lot of time into this project, so I hope you enjoy using it as much as I did creating it.
 
-[doc]: http://jd.caseif.net/flint/1.0/
-[docArena]: http://jd.caseif.net/flint/1.0/index.html?net/caseif/flint/arena/Arena.html
-[docConfigNode]: http://jd.caseif.net/flint/1.0/index.html?net/caseif/flint/config/ConfigNode.html
-[docLobbySign]: http://jd.caseif.net/flint/1.0/index.html?net/caseif/flint/lobby/LobbySign.html
+[doc]: http://jd.caseif.net/flint/1.1/
+[docArena]: http://jd.caseif.net/flint/1.1/index.html?net/caseif/flint/arena/Arena.html
+[docConfigNode]: http://jd.caseif.net/flint/1.1/index.html?net/caseif/flint/config/ConfigNode.html
+[docLobbySign]: http://jd.caseif.net/flint/1.1/index.html?net/caseif/flint/lobby/LobbySign.html
 
 [secIntro]: #intro
 [secDoctrine]: #doctrine
