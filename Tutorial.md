@@ -1,4 +1,4 @@
-# Flint 1.1 Tutorial
+# Flint 1.2 Tutorial
 
 This is the official tutorial for developing minigames with the Flint engine. Please note that while extensive, this tutorial is not exhaustive, and should be used alongside [the official documentation] [doc] of the API.
 
@@ -29,7 +29,7 @@ The basic doctrine of Flint is that it should provide as much flexibility as pos
 
 ## Getting Started
 
-Before you can use Flint, you'll need to add it as a dependency. If you're using Maven or Gradle, add `http://repo.caseif.net/content/groups/public/` to your build file as a repository, and `net.caseif.flint:flint:1.1` as an artifact.
+Before you can use Flint, you'll need to add it as a dependency. If you're using Maven or Gradle, add `http://repo.caseif.net/content/groups/public/` to your build file as a repository, and `net.caseif.flint:flint:1.2` as an artifact.
 
 ## Objects
 Before jumping into the rest of the tutorial, here are a few objects defined by the API which you should be familiar with first.
