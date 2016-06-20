@@ -263,10 +263,10 @@ Thanks for reading! I've put a lot of time into this project, so I hope you enjo
 [secUFRounds]: #creating-rounds
 [secUFPlayers]: #managing-players
 [secUFTeams]: #creating-and-managing-teams
-[secUFMetadata]: #metadata-1
+[secUFMetadata]: #metadata
 [secUFPersistence]: #persistence
 [secUFLobbySigns]: #lobby-signs
-[secUFEvents]: #events-1
+[secUFEvents]: #events
 [secUFOrphans]: #mind-the-orphans
 
 [objLifecycleStage]: https://github.com/caseif/Flint/blob/master/src/main/java/net/caseif/flint/round/LifecycleStage.java
