@@ -1,4 +1,4 @@
-# Flint 1.2 Tutorial
+# Flint 1.3 Tutorial
 
 This is the official tutorial for developing minigames with the Flint engine. Please note that while extensive, this tutorial is not exhaustive, and should be used alongside [the official documentation] [doc] of the API.
 
@@ -45,6 +45,24 @@ The `Boundary` object represents a cuboid and consists of two `Location3D` objec
 
 ## Using Flint
 
+### Compatibility Checks
+
+Before you get started with creating your game, you'll want to first check if the version of the engine you're running against is compatible with your plugin. Presumably your plugin has a minimum version it requires, which may be validated with the `FlintCore#getApiRevision` method. This method will return an `int` defining the current feature level of the engine. Generally this is incremented with each minor or major revision. As of version 1.3, the API revision is `4`. If you build against the latest version, your check should resemble the following:
+
+```java
+if (FlintCore.getApiRevision() < 4) {
+    throw new RuntimeException("Outdated Flint version!");
+}
+```
+
+You'll also want to check that the current *major* revision is compatible. Major revisions may introduce non-backwards-compatible (breaking) changes, so you'll generally only want to depend on a single value for this check. If you build against Flint 1.3 (major revision 1), your check should resemble the following:
+
+```java
+if (FlintCore.getMajorVersion() != 1) {
+    throw new RuntimeException("Incompatible Flint!");
+}
+```
+
 ### Creating a `Minigame`
 
 The first thing you'll need to do is create your core `Minigame` object. Each minigame plugin is associated with a single `Minigame`, which grants control over all public aspects of the engine. This may be done through the `FlintCore` class, which serves to provide methods relevant to the engine as a whole rather than a single minigame.
@@ -62,6 +80,8 @@ As described in the [Objects] [secObjects] section, minigames may be configured 
 As of Flint 1.2, the only required node is `DEFAULT_LIFECYCLE_STAGES`. This will define the default `LifecycleStages` to assign to a round upon creation and will later allow you to create a `Round` in an `Arena` without providing any additional parameters. To set this value, model your code off the following:
 
 ```java
+Minigame minigame = ...; // initialized elsewhere
+
 // create the stages
 // note: it is recommended you store your LifecycleStages as global variables so they may be referenced later
 final LifecycleStage stage1 = new LifecycleStage("first", 60); // called first with a length of 60 seconds
@@ -74,23 +94,51 @@ ImmutableSet<LifecycleStage> stages = ImmutableSet.<LifecycleStage>builder().add
 minigame.setConfigValue(ConfigNode.DEFAULT_LIFECYCLE_STAGES, stages);
 ```
 
-### Creating Arenas
+### The Builder Model
 
-Next, let's focus on creating arenas. Arenas are necessary for minigames to function, as every `Round` is contained by one. To create an arena, consider the following code:
+In certain cases, the **builder model** may be used to construct objects. The builder model is essentially a pattern in which a "builder" object is used to customize the exact parameters for object instantiation, after which a `build()` method may be called to construct the actual object (think of `StringBuilder`).
+
+To obtain a `Builder` for a given type such as `Arena`:
 
 ```java
+Minigame minigame = ...; // initialized elsewhere
+
+Arena.Builder arenaBuilder = (Arena.Builder) minigame.createBuilder(Arena.class);
+```
+
+Once the builder has been configured, the `build()` method may be called to construct a new `Arena` object:
+
+```java
+Arena arena = arenaBuilder.build();
+```
+
+Currently, the following classes may be built using this model:
+- [`Arena`](#docArena)
+- [`LobbySignPopulator`](#docLobbySignPopulator)
+
+### Creating Arenas
+
+Next, let's focus on creating arenas. Arenas are necessary for minigames to function, as every `Round` is contained by one. To create an arena, consider again the builder model described above in conjunction with the following code:
+
+```java
+Minigame minigame = ...; // initialized elsewhere
+
+Arena.Builder arenaBuilder = (Arena.Builder) minigame.createBuilder(Arena.class);
 String id = "my-first-arena";
 String displayName = "My First Arena";
-Location3D initialSpawn = ...; // initialized elsewhere
+Location3D[] spawnPoints = ...; // initialized elsewhere
 Boundary boundary = ...; // also initialized elsewhere
-Arena arena = minigame.createArena(id, displayName, initialSpawn, boundary);
+
+Arena arena = arenaBuilder.id(id).displayName(displayName).spawnPoints(spawnPoints).boundary(boundary).build();
 ```
+
+(The variables containing the variables are created separately for the purposes of this example, but of course they could be inlined just as easily.)
 
 This will create a new arena for use with the plugin with the given parameters. Let's run through them:
 
 `id` — The internal ID of the new arena. Used within the library and with the lobby sign wizard. Note that this will be converted to lowercase by the engine.  
 `displayName` — The "friendly" name of the arena as displayed to players.  
-`initialSpawn` — The initial spawn point of the arena as a `Location3D`. This would presumably be defined through player input or location. It serves as the first and only spawn point in the new arena (until you add more, that is).  
+`spawnPoints` — The spawn points of the arena as `Location3D`s. This would presumably be defined through player input or location. The array may not be empty, at least one element must define a world, and no two elements may define different worlds. They serve as the initial spawn points in the new arena (until you add more, that is).  
 `boundary` — The boundary of the arena. The boundary is used both in containing players (who will be teleported back inside by default upon breaching it), and by the rollback engine to determine which actions to log for rollback.
 
 Optionally, the `displayName` parameter may be omitted — in this case, the ID will be used as the display name in its original case (i.e. if the `id` parameter is "Something" (mixed-case), the internal ID will be stored as "something" (lowercase) while the display name will be stored as "Something" (original case)).
@@ -128,7 +176,7 @@ Round round = ...; // assuming this is initialized previously
 
 Metadata metadata = round.getMetadata(); // get the Metadata object attached to the Round
 
-if (metadata.has("someKey")) { // check whether a certain key is defined
+if (metadata.containsKey("someKey")) { // check whether a certain key is defined
     // do something
 }
 
@@ -201,7 +249,10 @@ Flint includes an API for lobby signs. Lobby signs are physical signs in the wor
 
 However, they may also be created manually by minigame plugins via methods in `Arena`. These methods are well-documented and may be viewed in the [official API documentation] [docArena] for the `Arena` interface. Additionally, `LobbySign`, an interface representing a single lobby sign in the world, and its subinterfaces may be viewed [in the documentation] [docLobbySign] as well.
 
-A more extensive lobby sign API is planned for a future revision of the API, which will enable further customization of what the signs display.
+#### Lobby Sign Populators
+For further customization, a populator API is available. This API allows minigames to configure exactly what is displayed on a given sign by implementing code to compute such.
+
+To create a populator, either create a class which implements `LobbySignPopulator`, or use the [builder model](#
 
 ### Rollbacks
 
@@ -245,10 +296,11 @@ If you have suggestions for how the tutorial could be improved, please contact m
 
 Thanks for reading! I've put a lot of time into this project, so I hope you enjoy using it as much as I did creating it.
 
-[doc]: http://jd.caseif.net/flint/1.2/
-[docArena]: http://jd.caseif.net/flint/1.2/index.html?net/caseif/flint/arena/Arena.html
-[docConfigNode]: http://jd.caseif.net/flint/1.2/index.html?net/caseif/flint/config/ConfigNode.html
-[docLobbySign]: http://jd.caseif.net/flint/1.2/index.html?net/caseif/flint/lobby/LobbySign.html
+[doc]: http://jd.caseif.net/flint/1.3/
+[docArena]: http://jd.caseif.net/flint/1.3/index.html?net/caseif/flint/arena/Arena.html
+[docConfigNode]: http://jd.caseif.net/flint/1.3/index.html?net/caseif/flint/config/ConfigNode.html
+[docLobbySign]: http://jd.caseif.net/flint/1.3/index.html?net/caseif/flint/lobby/LobbySign.html
+[docLobbySignPopulator]: https://jd.caseif.net/flint/1.3/net/caseif/flint/lobby/populator/LobbySignPopulator.html
 
 [secIntro]: #intro
 [secDoctrine]: #doctrine
@@ -259,6 +311,7 @@ Thanks for reading! I've put a lot of time into this project, so I hope you enjo
 
 [secUFMinigame]: #creating-a-minigame
 [secUFConfig]: #configuring-your-minigame
+[secUFBuilders]: #the-builder-model
 [secUFArenas]: #creating-arenas
 [secUFRounds]: #creating-rounds
 [secUFPlayers]: #managing-players
