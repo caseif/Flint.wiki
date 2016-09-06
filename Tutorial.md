@@ -8,6 +8,7 @@ This is the official tutorial for developing minigames with the Flint engine. Pl
 - [Getting Started] [secGettingStarted]
 - [Objects] [secObjects]
 - [Using Flint] [secUsingFlint]
+  - [Compatibility Checks] [secUFCompatChecks]
   - [Creating a `Minigame`] [secUFMinigame]
   - [Configuring Your Minigame] [secUFConfig]
   - [Creating Arenas] [secUFArenas]
@@ -29,7 +30,7 @@ The basic doctrine of Flint is that it should provide as much flexibility as pos
 
 ## Getting Started
 
-Before you can use Flint, you'll need to add it as a dependency. If you're using Maven or Gradle, add `http://repo.caseif.net/content/groups/public/` to your build file as a repository, and `net.caseif.flint:flint:1.2` as an artifact.
+Before you can use Flint, you'll need to add it as a dependency. If you're using Maven or Gradle, add `http://repo.caseif.net/content/groups/public/` to your build file as a repository, and `net.caseif.flint:flint:1.3` as an artifact.
 
 ## Objects
 Before jumping into the rest of the tutorial, here are a few objects defined by the API which you should be familiar with first.
@@ -77,7 +78,7 @@ This will provide you with a central `Minigame` object for controlling your mini
 
 As described in the [Objects] [secObjects] section, minigames may be configured through the use of `ConfigNodes`. To assign a value to a node, call `Minigame#setConfigValue(ConfigNode.SOME_NODE, someValue)` (where `SOME_NODE` is the name of the node and `someValue` is an object or primitive you wish to assign). A full enumeration of available config nodes with their respective descriptions may be found [in the documentation] [docConfigNode].
 
-As of Flint 1.2, the only required node is `DEFAULT_LIFECYCLE_STAGES`. This will define the default `LifecycleStages` to assign to a round upon creation and will later allow you to create a `Round` in an `Arena` without providing any additional parameters. To set this value, model your code off the following:
+As of Flint 1.3, the only required node is `DEFAULT_LIFECYCLE_STAGES`. This will define the default `LifecycleStages` to assign to a round upon creation and will later allow you to create a `Round` in an `Arena` without providing any additional parameters. To set this value, model your code off the following:
 
 ```java
 Minigame minigame = ...; // initialized elsewhere
@@ -113,8 +114,8 @@ Arena arena = arenaBuilder.build();
 ```
 
 Currently, the following classes may be built using this model:
-- [`Arena`](#docArena)
-- [`LobbySignPopulator`](#docLobbySignPopulator)
+- [`Arena`] [docArena]
+- [`LobbySignPopulator`] [docLobbySignPopulator]
 
 ### Creating Arenas
 
@@ -190,7 +191,7 @@ someStructure.set("someSubValue", "aValue"); // attach data to the child Metadat
 
 #### Persistence
 
-Certain Flint objects (as of version 1.2, limited to `Arenas`) may be assigned persistent metadata which it will retain across server reloads or restarts. This is stored within a `PersistentMetadata` object, which is parented by the base `Metadata` interface. Consider the following code:
+Certain Flint objects (as of version 1.3, limited to `Arenas`) may be assigned persistent metadata which it will retain across server reloads or restarts. This is stored within a `PersistentMetadata` object, which is parented by the base `Metadata` interface. Consider the following code:
 
 ```java
 Arena arena = ...; // assuming this is initialized previously
@@ -252,7 +253,7 @@ However, they may also be created manually by minigame plugins via methods in `A
 #### Lobby Sign Populators
 For further customization, a populator API is available. This API allows minigames to configure exactly what is displayed on a given sign by implementing code to compute such.
 
-To create a populator, either create a class which implements `LobbySignPopulator`, or use the [builder model](#
+To create a populator, either create a class which implements `LobbySignPopulator`, or use the [builder model] [secUFBuilders]
 
 ### Rollbacks
 
@@ -309,6 +310,7 @@ Thanks for reading! I've put a lot of time into this project, so I hope you enjo
 [secUsingFlint]: #using-flint
 [secConclusion]: #conclusion
 
+[secUFCompatChecks]: #compatibility-checks
 [secUFMinigame]: #creating-a-minigame
 [secUFConfig]: #configuring-your-minigame
 [secUFBuilders]: #the-builder-model
