@@ -293,7 +293,7 @@ Flint is very hierarchical in nature, in that most objects have a parent of some
 
 This concludes the Flint tutorial. Please note that this tutorial is not exhaustive, and does not describe every aspect of the API. For more information on how to use Flint, please visit [the official API documentation] [doc], as it contains a detailed description of every defined public class and method.
 
-If you have suggestions for how the tutorial could be improved, please contact me at <me@caseif.net>. If you have a suggestion for how the API could be better, please create [an issue] [issue] or [a pull request] [pr] in the Github repository.
+If you have suggestions for how the tutorial could be improved, please contact me at <me@caseif.net>. If you have a suggestion for how the API could be better, please create [an issue] [issue] or [a pull request] [pr] in the GitHub repository.
 
 Thanks for reading! I've put a lot of time into this project, so I hope you enjoy using it as much as I did creating it.
 
