@@ -1,4 +1,4 @@
-# Flint 1.3 Tutorial
+# Flint 1.3.1 Tutorial
 
 This is the official tutorial for developing minigames with the Flint engine. Please note that while extensive, this tutorial is not exhaustive, and should be used alongside [the official documentation] [doc] of the API.
 
@@ -30,7 +30,7 @@ The basic doctrine of Flint is that it should provide as much flexibility as pos
 
 ## Getting Started
 
-Before you can use Flint, you'll need to add it as a dependency. If you're using Maven or Gradle, add `http://repo.caseif.net/content/groups/public/` to your build file as a repository, and `net.caseif.flint:flint:1.3` as an artifact.
+Before you can use Flint, you'll need to add it as a dependency. If you're using Maven or Gradle, add `http://repo.caseif.net/content/groups/public/` to your build file as a repository, and `net.caseif.flint:flint:1.3.1` as an artifact.
 
 ## Objects
 Before jumping into the rest of the tutorial, here are a few objects defined by the API which you should be familiar with first.
@@ -48,21 +48,31 @@ The `Boundary` object represents a cuboid and consists of two `Location3D` objec
 
 ### Compatibility Checks
 
-Before you get started with creating your game, you'll want to first check if the version of the engine you're running against is compatible with your plugin. Presumably your plugin has a minimum version it requires, which may be validated with the `FlintCore#getApiRevision` method. This method will return an `int` defining the current feature level of the engine. Generally this is incremented with each minor or major revision. As of version 1.3, the API revision is `4`. If you build against the latest version, your check should resemble the following:
+Before you get started with creating your game, you'll want to first check if the version of the engine you're running against is compatible with your plugin. Presumably your plugin has a minimum version it requires, which may be validated with the `FlintCore#getApiRevision` method. This method will return an `int` defining the current feature level of the engine. Generally this is incremented with each minor or major revision. As of version 1.3.1, the API revision is `5`. If you build against the latest version, your check should resemble the following:
 
 ```java
-if (FlintCore.getApiRevision() < 4) {
+if (FlintCore.getApiRevision() < 5) {
     throw new RuntimeException("Outdated Flint version!");
 }
 ```
 
-You'll also want to check that the current *major* revision is compatible. Major revisions may introduce non-backwards-compatible (breaking) changes, so you'll generally only want to depend on a single value for this check. If you build against Flint 1.3 (major revision 1), your check should resemble the following:
+You'll also want to check that the current *major* revision is compatible. Major revisions may introduce non-backwards-compatible (breaking) changes, so you'll generally only want to depend on a single value for this check. If you build against Flint 1.3.1 (major revision 1), your check should resemble the following:
 
 ```java
 if (FlintCore.getMajorVersion() != 1) {
     throw new RuntimeException("Incompatible Flint!");
 }
 ```
+
+The table below contains all released Flint versions along with their respective API revision and major version.
+
+| Version | Major Revision | API Revision |
+| :-: | :-: | :--: |
+| 1.0 | 1 | 1 |
+| 1.1 | 1 | 2 |
+| 1.2 | 1 | 3 |
+| 1.3 | 1 | 4 |
+| 1.3.1 | 1 | 5 |
 
 ### Creating a `Minigame`
 
@@ -78,7 +88,7 @@ This will provide you with a central `Minigame` object for controlling your mini
 
 As described in the [Objects] [secObjects] section, minigames may be configured through the use of `ConfigNodes`. To assign a value to a node, call `Minigame#setConfigValue(ConfigNode.SOME_NODE, someValue)` (where `SOME_NODE` is the name of the node and `someValue` is an object or primitive you wish to assign). A full enumeration of available config nodes with their respective descriptions may be found [in the documentation] [docConfigNode].
 
-As of Flint 1.3, the only required node is `DEFAULT_LIFECYCLE_STAGES`. This will define the default `LifecycleStages` to assign to a round upon creation and will later allow you to create a `Round` in an `Arena` without providing any additional parameters. To set this value, model your code off the following:
+As of Flint 1.3.1, the only required node is `DEFAULT_LIFECYCLE_STAGES`. This will define the default `LifecycleStages` to assign to a round upon creation and will later allow you to create a `Round` in an `Arena` without providing any additional parameters. To set this value, model your code off the following:
 
 ```java
 Minigame minigame = ...; // initialized elsewhere
@@ -191,7 +201,7 @@ someStructure.set("someSubValue", "aValue"); // attach data to the child Metadat
 
 #### Persistence
 
-Certain Flint objects (as of version 1.3, limited to `Arenas`) may be assigned persistent metadata which it will retain across server reloads or restarts. This is stored within a `PersistentMetadata` object, which is parented by the base `Metadata` interface. Consider the following code:
+Certain Flint objects (as of version 1.3.1, limited to `Arenas`) may be assigned persistent metadata which it will retain across server reloads or restarts. This is stored within a `PersistentMetadata` object, which is parented by the base `Metadata` interface. Consider the following code:
 
 ```java
 Arena arena = ...; // assuming this is initialized previously
@@ -297,11 +307,11 @@ If you have suggestions for how the tutorial could be improved, please contact m
 
 Thanks for reading! I've put a lot of time into this project, so I hope you enjoy using it as much as I did creating it.
 
-[doc]: http://jd.caseif.net/flint/1.3/
-[docArena]: http://jd.caseif.net/flint/1.3/index.html?net/caseif/flint/arena/Arena.html
-[docConfigNode]: http://jd.caseif.net/flint/1.3/index.html?net/caseif/flint/config/ConfigNode.html
-[docLobbySign]: http://jd.caseif.net/flint/1.3/index.html?net/caseif/flint/lobby/LobbySign.html
-[docLobbySignPopulator]: https://jd.caseif.net/flint/1.3/net/caseif/flint/lobby/populator/LobbySignPopulator.html
+[doc]: http://jd.caseif.net/flint/1.3.1/
+[docArena]: http://jd.caseif.net/flint/1.3.1/index.html?net/caseif/flint/arena/Arena.html
+[docConfigNode]: http://jd.caseif.net/flint/1.3.1/index.html?net/caseif/flint/config/ConfigNode.html
+[docLobbySign]: http://jd.caseif.net/flint/1.3.1/index.html?net/caseif/flint/lobby/LobbySign.html
+[docLobbySignPopulator]: https://jd.caseif.net/flint/1.3.1/net/caseif/flint/lobby/populator/LobbySignPopulator.html
 
 [secIntro]: #intro
 [secDoctrine]: #doctrine
