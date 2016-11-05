@@ -66,13 +66,13 @@ if (FlintCore.getMajorVersion() != 1) {
 
 The table below contains all released Flint versions along with their respective API revisions and major versions.
 
-| Version | Major Revision | API Revision |
+| Version | API Revision | Major Version |
 | :-: | :-: | :--: |
 | 1.0 | 1 | 1 |
-| 1.1 | 1 | 2 |
-| 1.2 | 1 | 3 |
-| 1.3 | 1 | 4 |
-| 1.3.1 | 1 | 5 |
+| 1.1 | 2 | 1 |
+| 1.2 | 3 | 1 |
+| 1.3 | 4 | 1 |
+| 1.3.1 | 5 | 1 |
 
 ### Creating a `Minigame`
 
