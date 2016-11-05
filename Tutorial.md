@@ -64,7 +64,7 @@ if (FlintCore.getMajorVersion() != 1) {
 }
 ```
 
-The table below contains all released Flint versions along with their respective API revision and major version.
+The table below contains all released Flint versions along with their respective API revisions and major versions.
 
 | Version | Major Revision | API Revision |
 | :-: | :-: | :--: |
