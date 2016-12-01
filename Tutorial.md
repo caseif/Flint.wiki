@@ -275,7 +275,7 @@ Additionally, a block may be manually specified for rollback via the `Arena#mark
 
 ### Events
 
-Flint includes an event system for the purpose of granting minigame plugins control over actions which take place within them. Consider the following listener:
+Flint includes an event system for the purpose of granting minigame plugins control over actions which take place within them. Consider the following listener method:
 
 ```java
 @Subscribe
@@ -285,11 +285,13 @@ public void onChallengerJoinRoundEvent(ChallengerJoinRoundEvent event) {
 }
 ```
 
-This listener would be registered when the minigame is initialized. If it is contained by a class called `MinigameListener`, it would be registered via this code:
+This listener class would be registered when the minigame is initialized. If it is contained by a class called `MinigameListener`, it would be registered via this code:
 
 ```java
 minigame.getEventBus().register(new MinigameListener());
 ```
+
+(Note: for technical and historical reasons, Flint uses its own independent event bus as opposed to integrating with the respective platform's.)
 
 Events are considered immutable (except for `ChallengerLeaveRoundEvent`, for which the return point may be set) and are called after their respective action has taken place (with an exception again for `ChallengerLeaveRoundEvent`, which waits to teleport the player until after the event has been posted).
 
