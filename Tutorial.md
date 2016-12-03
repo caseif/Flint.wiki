@@ -244,7 +244,7 @@ public class MyObject {
         }
 
         @Override
-        public MyObject deserializer(String serial) {
+        public MyObject deserialize(String serial) {
             // serial should be validated first (not included in this example)
             String str = serial.split(";")[0];
             int i = Integer.parseInt(serial.split(";")[1]);
