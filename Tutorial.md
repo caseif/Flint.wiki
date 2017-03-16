@@ -1,26 +1,26 @@
 # Flint 1.3.1 Tutorial
 
-This is the official tutorial for developing minigames with the Flint engine. Please note that while extensive, this tutorial is not exhaustive, and should be used alongside [the official documentation] [doc] of the API.
+This is the official tutorial for developing minigames with the Flint engine. Please note that while extensive, this tutorial is not exhaustive, and should be used alongside [the official documentation][doc] of the API.
 
 ## Table of Contents
-- [Intro] [secIntro]
-- [Doctrine] [secDoctrine]
-- [Getting Started] [secGettingStarted]
-- [Objects] [secObjects]
-- [Using Flint] [secUsingFlint]
-  - [Compatibility Checks] [secUFCompatChecks]
-  - [Creating a `Minigame`] [secUFMinigame]
-  - [Configuring Your Minigame] [secUFConfig]
-  - [Creating Arenas] [secUFArenas]
-  - [Creating Rounds] [secUFRounds]
-  - [Managing Players] [secUFPlayers]
-  - [Creating and Managing Teams] [secUFTeams]
-  - [Metadata] [secUFMetadata]
-    - [Persistence] [secUFPersistence]
-  - [Lobby Signs] [secUFLobbySigns]
-  - [Events] [secUFEvents]
-  - [Mind the Orphans] [secUFOrphans]
-- [Conclusion] [secConclusion]
+- [Intro][secIntro]
+- [Doctrine][secDoctrine]
+- [Getting Started][secGettingStarted]
+- [Objects][secObjects]
+- [Using Flint][secUsingFlint]
+  - [Compatibility Checks][secUFCompatChecks]
+  - [Creating a `Minigame`][secUFMinigame]
+  - [Configuring Your Minigame][secUFConfig]
+  - [Creating Arenas][secUFArenas]
+  - [Creating Rounds][secUFRounds]
+  - [Managing Players][secUFPlayers]
+  - [Creating and Managing Teams][secUFTeams]
+  - [Metadata][secUFMetadata]
+    - [Persistence][secUFPersistence]
+  - [Lobby Signs][secUFLobbySigns]
+  - [Events][secUFEvents]
+  - [Mind the Orphans][secUFOrphans]
+- [Conclusion][secConclusion]
 
 ## Intro
 Flint is a high-level, platform-agnostic engine designed to ease the task of developing minigames for *Minecraft*. It assumes responsibility for several generic minigame systems, such as arena, round, and player management, greatly reducing code redundancy by removing the need for inclusion of this generic code in every minigame plugin written.
@@ -35,13 +35,13 @@ Before you can use Flint, you'll need to add it as a dependency. If you're using
 ## Objects
 Before jumping into the rest of the tutorial, here are a few objects defined by the API which you should be familiar with first.
 
-#### [`LifecycleStage`] [objLifecycleStage]
+#### [`LifecycleStage`][objLifecycleStage]
 A `LifecycleStage` is an immutable object relating to the timing system. Each `Round` is created with an ordered set of `LifecycleStage`s, and will initially be set to the first value within it. Each stage defines an ID (used for reference) and an integer representing the duration it lasts for before progressing to the next stage (although stages may be infinite by defining a duration of `-1`). Upon the duration being reached or being so instructed by its owning plugin, a `Round` will progress to the next defined stage. If the current stage is the last defined, the `Round` will be ended by the engine.
 
-#### [`Location3D`] [objLocation3D]
+#### [`Location3D`][objLocation3D]
 The `Location3D` object represents a 3-dimensional point, optionally with an associated world name. This will generally be an analog to the platform-native location object.
 
-#### [`Boundary`] [objBoundary]
+#### [`Boundary`][objBoundary]
 The `Boundary` object represents a cuboid and consists of two `Location3D` objects situated at the extreme corners of the region on all three axes. Boundaries are an essential part of an `Arena`, and are used both to contain players and to track actions which will be rolled back upon a `Round` within it ending.
 
 ## Using Flint
@@ -86,7 +86,7 @@ This will provide you with a central `Minigame` object for controlling your mini
 
 ### Configuring Your Minigame
 
-As described in the [Objects] [secObjects] section, minigames may be configured through the use of `ConfigNodes`. To assign a value to a node, call `Minigame#setConfigValue(ConfigNode.SOME_NODE, someValue)` (where `SOME_NODE` is the name of the node and `someValue` is an object or primitive you wish to assign). A full enumeration of available config nodes with their respective descriptions may be found [in the documentation] [docConfigNode].
+As described in the [Objects][secObjects] section, minigames may be configured through the use of `ConfigNodes`. To assign a value to a node, call `Minigame#setConfigValue(ConfigNode.SOME_NODE, someValue)` (where `SOME_NODE` is the name of the node and `someValue` is an object or primitive you wish to assign). A full enumeration of available config nodes with their respective descriptions may be found [in the documentation][docConfigNode].
 
 As of Flint 1.3.1, the only required node is `DEFAULT_LIFECYCLE_STAGES`. This will define the default `LifecycleStages` to assign to a round upon creation and will later allow you to create a `Round` in an `Arena` without providing any additional parameters. To set this value, model your code off the following:
 
@@ -124,8 +124,8 @@ Arena arena = arenaBuilder.build();
 ```
 
 Currently, the following classes may be built using this model:
-- [`Arena`] [docArena]
-- [`LobbySignPopulator`] [docLobbySignPopulator]
+- [`Arena`][docArena]
+- [`LobbySignPopulator`][docLobbySignPopulator]
 
 ### Creating Arenas
 
@@ -258,12 +258,12 @@ public class MyObject {
 
 Flint includes an API for lobby signs. Lobby signs are physical signs in the world which display select information about an arena. They may be created automatically by players via the lobby wizard, initiated by creating a sign with a certain sequence for the first line. This sequence is equal to the title of the minigame they wish to create a lobby sign for in square brackets. For instance, if the minigame is called "Spleef", the wizard would be initiated by the line "[Spleef]".
 
-However, they may also be created manually by minigame plugins via methods in `Arena`. These methods are well-documented and may be viewed in the [official API documentation] [docArena] for the `Arena` interface. Additionally, `LobbySign`, an interface representing a single lobby sign in the world, and its subinterfaces may be viewed [in the documentation] [docLobbySign] as well.
+However, they may also be created manually by minigame plugins via methods in `Arena`. These methods are well-documented and may be viewed in the [official API documentation][docArena] for the `Arena` interface. Additionally, `LobbySign`, an interface representing a single lobby sign in the world, and its subinterfaces may be viewed [in the documentation][docLobbySign] as well.
 
 #### Lobby Sign Populators
 For further customization, a populator API is available. This API allows minigames to configure exactly what is displayed on a given sign by implementing code to compute such.
 
-To create a populator, either create a class which implements `LobbySignPopulator`, or use the [builder model] [secUFBuilders]
+To create a populator, either create a class which implements `LobbySignPopulator`, or use the [builder model][secUFBuilders]
 
 ### Rollbacks
 
@@ -295,7 +295,7 @@ minigame.getEventBus().register(new MinigameListener());
 
 Events are considered immutable (except for `ChallengerLeaveRoundEvent`, for which the return point may be set) and are called after their respective action has taken place (with an exception again for `ChallengerLeaveRoundEvent`, which waits to teleport the player until after the event has been posted).
 
-All event classes defined by the API may be found in the [official API documentation] [doc].
+All event classes defined by the API may be found in the [official API documentation][doc].
 
 ### Mind the Orphans
 
@@ -303,9 +303,9 @@ Flint is very hierarchical in nature, in that most objects have a parent of some
 
 ## Conclusion
 
-This concludes the Flint tutorial. Please note that this tutorial is not exhaustive, and does not describe every aspect of the API. For more information on how to use Flint, please visit [the official API documentation] [doc], as it contains a detailed description of every defined public class and method.
+This concludes the Flint tutorial. Please note that this tutorial is not exhaustive, and does not describe every aspect of the API. For more information on how to use Flint, please visit [the official API documentation][doc], as it contains a detailed description of every defined public class and method.
 
-If you have suggestions for how the tutorial could be improved, please contact me at <me@caseif.net>. If you have a suggestion for how the API could be better, please create [an issue] [issue] or [a pull request] [pr] in the GitHub repository.
+If you have suggestions for how the tutorial could be improved, please contact me at <me@caseif.net>. If you have a suggestion for how the API could be better, please create [an issue][issue] or [a pull request][pr] in the GitHub repository.
 
 Thanks for reading! I've put a lot of time into this project, so I hope you enjoy using it as much as I did creating it.
 
