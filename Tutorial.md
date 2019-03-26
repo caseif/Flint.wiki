@@ -299,7 +299,7 @@ All event classes defined by the API may be found in the [official API documenta
 
 ### Mind the Orphans
 
-Flint is very hierarchical in nature, in that most objects have a parent of some sort. Because of this, it introduces the concept of logical orphans, objects which have been removed from their parents (e.g. a challenger being removed from a round) or whose parents have become obsolete (e.g. a round containing challengers ending). When an object becomes logically orphaned, a special flag is set which will cause all of its methods to throw an `OrphanedObjectException` upon invocation. The purpose of this is to safeguard against minigames storing and using references to obsolete objects, and therefore will (ideally) never be invoked in any other case.
+Flint is very hierarchical in nature, in that most objects have a parent of some sort. Because of this, it introduces the concept of logical orphans, objects which have been removed from their parents (e.g. a challenger being removed from a round) or whose parents have become obsolete (e.g. a round containing challengers ending). When an object becomes logically orphaned, a special flag is set which will cause all of its methods to throw an `OrphanedComponentException` upon invocation. The purpose of this is to safeguard against minigames storing and using references to obsolete objects, and therefore will (ideally) never be invoked in any other case.
 
 ## Conclusion
 
