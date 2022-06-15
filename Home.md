@@ -1,4 +1,4 @@
-Welcome to the Flint wiki!
+Welcome to the Flint wiki! (meow uwu)
 
 - [[Tutorial]]
 - [[Implementation Specification]]
